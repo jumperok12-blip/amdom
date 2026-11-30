@@ -1,6 +1,6 @@
 <?php
 /* АМ ДОМ — приём заявок с сайта.
-   Заявка уходит на почту и в Telegram. Работает на хостинге с PHP (Beget, Timeweb и т.п.).
+   Заявка уходит на почту и в Telegram. Работает на хостинге Рег.ру (PHP mail).
    Чтобы включить: заполните настройки ниже и в js/data.js поставьте forms: { demo: false, ... } */
 
 $EMAIL_TO  = 'amdom@inbox.ru';
@@ -34,7 +34,7 @@ if ($TG_TOKEN && $TG_CHATS) {
     curl_close($ch);
   }
 }
-$headers = "From: АМ ДОМ <$EMAIL_FROM>\r\nContent-Type: text/plain; charset=utf-8";
-if (mail($EMAIL_TO, '=?UTF-8?B?' . base64_encode('Заявка с сайта: ' . $name) . '?=', $text, $headers)) $ok = true;
+$headers = "From: =?UTF-8?B?" . base64_encode('АМ ДОМ') . "?= <$EMAIL_FROM>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit";
+if (mail($EMAIL_TO, '=?UTF-8?B?' . base64_encode('Заявка с сайта: ' . $name) . '?=', $text, $headers, '-f' . $EMAIL_FROM)) $ok = true;
 
 echo json_encode(['ok' => $ok]);

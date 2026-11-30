@@ -29,7 +29,7 @@ window.SITE = {
   /* ---------- Заявки ----------
      demo: true  — тестовый режим, заявки никуда не уходят, просто показываем «Спасибо».
      demo: false — заявки уходят в send.php (настраивается на хостинге). */
-  forms: { demo: true, off: true, endpoint: 'send.php' },
+  forms: { demo: false, off: false, endpoint: 'send.php' },
   /* off: true — формы заявок скрыты, вместо них кнопки «Позвонить» и мессенджеры.
      Включить формы: off: false и demo: false (после уведомления в Роскомнадзор и настройки send.php). */
 
